@@ -1,0 +1,13 @@
+identifier: esp32s3_zero/esp32s3/procpu
+name: Waveshare ESP32-S3-Zero PROCPU
+type: mcu
+arch: xtensa
+toolchain:
+  - zephyr
+supported:
+  - gpio
+  - uart
+  - wifi
+  - entropy
+  - watchdog
+vendor: waveshare

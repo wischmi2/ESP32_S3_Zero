@@ -1,0 +1,24 @@
+manifest:
+  remotes:
+    - name: golioth
+      url-base: https://github.com/golioth
+
+  projects:
+    - name: golioth-firmware-sdk
+      remote: golioth
+      revision: v0.22.0
+      path: modules/lib/golioth-firmware-sdk
+      import:
+        file: west-zephyr.yml
+        name-allowlist:
+          - cmsis_6
+          - hal_espressif
+          - littlefs
+          - mbedtls
+          - mcuboot
+          - picolibc
+          - zcbor
+          - zephyr
+
+  self:
+    path: ESP32_S3_Zero

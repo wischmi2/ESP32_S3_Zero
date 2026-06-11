@@ -1,0 +1,87 @@
+/*
+ * Copyright (c) 2024 Waveshare
+ * SPDX-License-Identifier: Apache-2.0
+ */
+/dts-v1/;
+
+#include <espressif/esp32s3/esp32s3_mini_n4r2.dtsi>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+#include <espressif/partitions_0x0_default_4M.dtsi>
+#include "esp32s3_zero-pinctrl.dtsi"
+
+/ {
+	model = "Waveshare ESP32-S3-Zero PROCPU";
+	compatible = "waveshare,esp32s3-zero";
+
+	chosen {
+		zephyr,sram          = &sram1;
+		zephyr,console       = &usb_serial;
+		zephyr,shell-uart    = &usb_serial;
+		zephyr,flash         = &flash0;
+		zephyr,code-partition = &slot0_partition;
+		zephyr,bt-hci        = &esp32_bt_hci;
+	};
+
+	aliases {
+		uart-0   = &uart0;
+		sw0      = &boot_button;
+		solenoid = &solenoid_out;
+	};
+
+	buttons {
+		compatible = "gpio-keys";
+		boot_button: boot_button {
+			gpios = <&gpio0 0 (GPIO_PULL_UP | GPIO_ACTIVE_LOW)>;
+			label = "BOOT Button";
+			zephyr,code = <INPUT_KEY_0>;
+		};
+	};
+
+	/*
+	 * Solenoid output — driven through a MOSFET, NOT directly.
+	 * Change the GPIO number to match your wiring.
+	 * GPIO8 is the default; any free GPIO on the header works.
+	 */
+	solenoid_ctrl: solenoid-ctrl {
+		compatible = "gpio-leds";
+		solenoid_out: solenoid_out {
+			gpios = <&gpio0 8 GPIO_ACTIVE_HIGH>;
+			label = "Solenoid";
+		};
+	};
+};
+
+&uart0 {
+	status = "okay";
+	current-speed = <115200>;
+	pinctrl-0 = <&uart0_default>;
+	pinctrl-names = "default";
+};
+
+&gpio0 {
+	status = "okay";
+};
+
+&gpio1 {
+	status = "okay";
+};
+
+&wdt0 {
+	status = "okay";
+};
+
+&trng0 {
+	status = "okay";
+};
+
+&esp32_bt_hci {
+	status = "okay";
+};
+
+&wifi {
+	status = "okay";
+};
+
+&usb_serial {
+	status = "okay";
+};
